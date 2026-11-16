@@ -47,6 +47,11 @@
     }
     .header-logo { height: 42px; max-width: 70%; object-fit: contain; }
 
+    .lang-select {
+      -webkit-appearance: none; appearance: none;
+      padding-right: 24px;
+      background: #FAF8F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23122613' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center / 9px 6px;
+    }
     .lang-switch {
       background: #FAF8F5;
       border: 1.5px solid var(--accent);
@@ -303,7 +308,11 @@
     <div class="header-actions">
       <a class="lang-switch game-switch" id="link-home" href="/home/" aria-label="Tous les jeux">🏠</a>
       <a class="lang-switch game-switch" id="link-zarlor" href="/zarlor-vivant/">🌍 Zarlor</a>
-      <button class="lang-switch" id="lang-btn" onclick="toggleLanguage()">EN 🇬🇧</button>
+      <select class="lang-switch lang-select" id="lang-btn" aria-label="Langue" onchange="setLanguage(this.value)">
+        <option value="fr" lang="fr">🇫🇷 FR</option>
+        <option value="en" lang="en">🇬🇧 EN</option>
+        <option value="de" lang="de">🇩🇪 DE</option>
+      </select>
     </div>
     <!-- FIN AJOUT ZARLOR -->
   </header>
@@ -425,7 +434,11 @@
         q_fr: "Qui a aidé les agriculteurs du Tampon en y développant la culture du géranium à la fin du XIXe siècle ?",
         q_en: "Who helped farmers in Le Tampon by developing geranium cultivation at the end of the 19th century?",
         options_fr: [{id: "T", text: "Mr Henri Boisjoli-Potier", correct: true}, {id: "B", text: "Mr Charles Payet", correct: false}],
-        options_en: [{id: "T", text: "Mr. Henri Boisjoli-Potier", correct: true}, {id: "B", text: "Mr. Charles Payet", correct: false}]
+        options_en: [{id: "T", text: "Mr. Henri Boisjoli-Potier", correct: true}, {id: "B", text: "Mr. Charles Payet", correct: false}],
+        title_de: "Entstehung und Entwicklung des Dorfes Grand Coude",
+        text_de: "Auf 1.000 bis 1.300 Metern Höhe erstreckt sich das schöne Hochplateau von Grand Coude über 530 Hektar. Gleich zu Beginn des 20. Jahrhunderts ließen sich hier die allerersten Bewohner aus dem Nachbardorf Grand Galet nieder – mit einem ganz bestimmten Auftrag: Geranien anzupflanzen! Diese Duftpflanze, 1887 von einem gewissen Henri Boisjoli-Potier in Le Tampon eingeführt, eroberte rasch das Hochland der Insel. 1925 war der „Geraniengürtel“ in aller Munde: Er reichte auf fast 12.000 Hektar von Saint-Joseph bis La Possession. In der gesamten ersten Hälfte des 20. Jahrhunderts war die Geranie der zweite Star der Landwirtschaft auf La Réunion, direkt nach dem Zuckerrohr!",
+        q_de: "Wer half Ende des 19. Jahrhunderts den Landwirten in Le Tampon, indem er dort den Geranienanbau entwickelte?",
+        options_de: [{id: "T", text: "Herr Henri Boisjoli-Potier", correct: true}, {id: "B", text: "Herr Charles Payet", correct: false}]
       },
       {
         id: 2, token: "gc_k92b1", letter: "R",
@@ -436,7 +449,11 @@
         q_fr: "Avant de s'installer dans le Sud, dans quels endroits de l'Est a-t-on d'abord essayé de planter le thé en 1955 ?",
         q_en: "Before settling in the South, in which East Coast areas was tea first tested in 1955?",
         options_fr: [{id: "C", text: "Plaines des Palmistes et Grand Coude", correct: false}, {id: "R", text: "Bagatelle et Menciol", correct: true}],
-        options_en: [{id: "C", text: "Plaines des Palmistes and Grand Coude", correct: false}, {id: "R", text: "Bagatelle and Menciol", correct: true}]
+        options_en: [{id: "C", text: "Plaines des Palmistes and Grand Coude", correct: false}, {id: "R", text: "Bagatelle and Menciol", correct: true}],
+        title_de: "Vom Geranien- zum Teeanbau",
+        text_de: "Nach dem Zweiten Weltkrieg bricht der Geranienanbau zusammen – wegen Wetterkapriolen (Wirbelstürme, Krankheiten), internationaler Spekulation und der Konkurrenz aus Nordafrika. Um die Wirtschaft des Hochlands zu retten, suchen die Agrarverantwortlichen nach einer Alternative und setzen auf Tee. Die Insel bietet ideale Bedingungen: warmes, feuchtes Klima, Höhenlage und vulkanische Böden. 1955 beginnen die ersten Akklimatisierungsversuche in Sainte-Suzanne (Bagatelle) und Saint-André (Menciol), bevor sie auf die Ländereien von Charles Payet in Grand Coude ausgeweitet werden.",
+        q_de: "An welchen Orten im Osten der Insel versuchte man 1955 zuerst, Tee anzupflanzen, bevor er im Süden heimisch wurde?",
+        options_de: [{id: "C", text: "Plaines des Palmistes und Grand Coude", correct: false}, {id: "R", text: "Bagatelle und Menciol", correct: true}]
       },
       {
         id: 3, token: "gc_m34c7", letter: "A",
@@ -447,7 +464,11 @@
         q_fr: "Qu'ont découvert les spécialistes en 1957 pour encourager le lancement du thé ?",
         q_en: "What did specialists discover in 1957 to encourage the launching of the tea industry?",
         options_fr: [{id: "A", text: "L'excellente qualité du produit et son potentiel économique", correct: true}, {id: "G", text: "Un rendement immédiatement supérieur à la canne", correct: false}],
-        options_en: [{id: "A", text: "The excellent product quality and its economic potential", correct: true}, {id: "G", text: "An immediate yield higher than sugarcane", correct: false}]
+        options_en: [{id: "A", text: "The excellent product quality and its economic potential", correct: true}, {id: "G", text: "An immediate yield higher than sugarcane", correct: false}],
+        title_de: "Der Beginn des Teeabenteuers auf La Réunion",
+        text_de: "Parallel zu den Zuckerproduzenten testen die Landwirtschaftsbehörden den Tee in verschiedenen Höhenlagen und auf unterschiedlichen Böden. Im November 1957 analysiert ein staatlicher Experte eine Probe und bescheinigt dem Tee ein echtes Zukunftspotenzial. Daraufhin schließen sich zahlreiche Akteure dem Abenteuer an: Zuckerproduzenten und Grundbesitzer, Kleinbauern und Pächter, die Landwirtschaftsdirektion sowie Finanzinstitute (Crédit Agricole, FIDOM, SAFER).",
+        q_de: "Was entdeckten die Fachleute 1957, das den Start des Teeanbaus förderte?",
+        options_de: [{id: "A", text: "Die hervorragende Qualität des Produkts und sein wirtschaftliches Potenzial", correct: true}, {id: "G", text: "Einen sofort höheren Ertrag als beim Zuckerrohr", correct: false}]
       },
       {
         id: 4, token: "gc_p88d2", letter: "D",
@@ -458,7 +479,11 @@
         q_fr: "Dans les années 50, quelle taille devait faire la plantation pour donner du travail à 5 000 personnes ?",
         q_en: "In the 1950s, what size was the plantation planned to reach to provide jobs for 5,000 people?",
         options_fr: [{id: "D", text: "2 000 hectares", correct: true}, {id: "S", text: "500 hectares", correct: false}],
-        options_en: [{id: "D", text: "2,000 hectares", correct: true}, {id: "S", text: "500 hectares", correct: false}]
+        options_en: [{id: "D", text: "2,000 hectares", correct: true}, {id: "S", text: "500 hectares", correct: false}],
+        title_de: "Die Entwicklung des Teeabenteuers auf La Réunion",
+        text_de: "Das offizielle Programm sieht die Bepflanzung von 910 Hektar auf der ganzen Insel vor (langfristig 2.000 Hektar) und soll über 5.000 Menschen ein Einkommen sichern. 1958 entsteht in Beauvallon (Saint-Benoît) ein 6 Hektar großer Samengarten mit Saatgut aus Njassaland (dem heutigen Malawi). 1959 folgen die ersten Ernten auf den Zuckerrohrländereien von Sainte-Suzanne und die Eröffnung einer Versuchsfabrik in Menciol (Kapazität 30 bis 35 Tonnen).",
+        q_de: "Wie groß sollte die Plantage in den 1950er-Jahren werden, um 5.000 Menschen Arbeit zu geben?",
+        options_de: [{id: "D", text: "2.000 Hektar", correct: true}, {id: "S", text: "500 Hektar", correct: false}]
       },
       {
         id: 5, token: "gc_v51e6", letter: "I",
@@ -469,7 +494,11 @@
         q_fr: "Quels agriculteurs audacieux ont été les tout premiers à planter du thé à Grand Coude en 1959 ?",
         q_en: "Which daring farmers were the very first to plant tea in Grand Coude in 1959?",
         options_fr: [{id: "U", text: "Benoit Mondon et Charles Henri", correct: false}, {id: "I", text: "Charles Payet et Yves Mondon", correct: true}],
-        options_en: [{id: "U", text: "Benoit Mondon and Charles Henri", correct: false}, {id: "I", text: "Charles Payet and Yves Mondon", correct: true}]
+        options_en: [{id: "U", text: "Benoit Mondon and Charles Henri", correct: false}, {id: "I", text: "Charles Payet and Yves Mondon", correct: true}],
+        title_de: "Die Entwicklung des Teeabenteuers (Fortsetzung)",
+        text_de: "Der Anbau breitet sich schnell aus: 1962 bewirtschaftet eine Genossenschaft von Grundbesitzern 138 Hektar in der Plaine des Palmistes, und die Sucreries d'Outre-mer und die Sucreries de Bourbon pflanzen rund hundert weitere Hektar. In Grand Coude starten 1959 zwei Pionierpflanzer, Charles Payet und Yves Mondon, auf 40 Hektar und vergrößern ihre Flächen nach und nach.",
+        q_de: "Welche mutigen Landwirte pflanzten 1959 als Allererste Tee in Grand Coude?",
+        options_de: [{id: "U", text: "Benoit Mondon und Charles Henri", correct: false}, {id: "I", text: "Charles Payet und Yves Mondon", correct: true}]
       },
       {
         id: 6, token: "gc_x74f0", letter: "T",
@@ -480,7 +509,11 @@
         q_fr: "Quand le « Thé de Bourbon » était très célèbre, dans quelle grande ville du monde était-il vendu ?",
         q_en: "When 'Bourbon Tea' was very famous, in which major world city was it sold?",
         options_fr: [{id: "Y", text: "La Réunion", correct: false}, {id: "T", text: "Londres", correct: true}],
-        options_en: [{id: "Y", text: "Reunion Island", correct: false}, {id: "T", text: "London", correct: true}]
+        options_en: [{id: "Y", text: "Reunion Island", correct: false}, {id: "T", text: "London", correct: true}],
+        title_de: "Die Vermarktung des Tees von La Réunion",
+        text_de: "1960 werden die ersten Lieferungen auf den Londoner Markt ein Erfolg: Der Tee von La Réunion geht für 7,12 Francs pro Kilo weg – so viel wie die großen Tees aus Ceylon und Indien. Angesichts dieser Mengen wird der Bau einer großen Fabrik in der Plaine des Palmistes dringend. Doch der rasche Anstieg des gesetzlichen Mindestlohns (SMIG) lässt die Zuckerproduzenten den Anbau als unrentabel einstufen, und sie geben ihn 1963–1964 auf. Die Fabrik wird Ende 1964 trotzdem in Betrieb genommen.",
+        q_de: "In welcher großen Weltstadt wurde der „Thé de Bourbon“ verkauft, als er sehr berühmt war?",
+        options_de: [{id: "Y", text: "La Réunion", correct: false}, {id: "T", text: "London", correct: true}]
       },
       {
         id: 7, token: "gc_q19g8", letter: "I",
@@ -491,7 +524,11 @@
         q_fr: "Avec les nouvelles plantes venues du Kenya, quelle quantité incroyable de thé le village a-t-il réussi à récolter ?",
         q_en: "With the new plants from Kenya, what incredible quantity of tea did the village manage to harvest?",
         options_fr: [{id: "I", text: "5 tonnes par hectare", correct: true}, {id: "B", text: "6 tonnes par hectare", correct: false}],
-        options_en: [{id: "I", text: "5 tons per hectare", correct: true}, {id: "B", text: "6 tons per hectare", correct: false}]
+        options_en: [{id: "I", text: "5 tons per hectare", correct: true}, {id: "B", text: "6 tons per hectare", correct: false}],
+        title_de: "Die Neuordnung des Teeanbaus in Grand Coude",
+        text_de: "1966 verkauft Charles Payet schweren Herzens seine 150 Hektar an die SAFER. Die SAFER strukturiert das Gut um, pflanzt ertragreichere Klone aus Kenia nach und gibt das Land anschließend als Mischbetriebe (Tee und Geranien) an die Landwirte zurück. Dank dieser strengen Betreuung erzielen die 27 Pflanzer von Grand Coude 1969 den besten Ertrag der Insel (5 Tonnen/ha).",
+        q_de: "Welche unglaubliche Teemenge konnte das Dorf mit den neuen Pflanzen aus Kenia ernten?",
+        options_de: [{id: "I", text: "5 Tonnen pro Hektar", correct: true}, {id: "B", text: "6 Tonnen pro Hektar", correct: false}]
       },
       {
         id: 8, token: "gc_z63h4", letter: "O",
@@ -502,7 +539,11 @@
         q_fr: "Quel arrêté politique met fin au soutien financier et scelle le sort de la filière théière réunionnaise au début des années 70 ?",
         q_en: "What political decree ends financial support and seals the fate of Reunion's tea industry in the early 1970s?",
         options_fr: [{id: "O", text: "La décision du Conseil Général du 4 janvier 1972", correct: true}, {id: "R", text: "La fermeture de l'usine en 1970", correct: false}],
-        options_en: [{id: "O", text: "The General Council decision of January 4, 1972", correct: true}, {id: "R", text: "The factory closure in 1970", correct: false}]
+        options_en: [{id: "O", text: "The General Council decision of January 4, 1972", correct: true}, {id: "R", text: "The factory closure in 1970", correct: false}],
+        title_de: "Niedergang und Ende des Teeabenteuers auf La Réunion",
+        text_de: "1970 bewirtschaftet Grand Coude 110 Hektar und produziert 102 Tonnen grünen Tee, also 55 % der gesamten Produktion der Insel. Obwohl dort 1970 endlich eine Fabrik gebaut wird, lösen die Behörden 1971 die Genossenschaft von Grand Coude auf und schreiben vor, die Ernte zur Fabrik in der Plaine des Palmistes zu bringen (80 km entfernt, 3 Stunden Fahrt). Am 4. Januar 1972 beschließt der Conseil Général (Departementsrat), die Mittel zu streichen und die Fabrik zu schließen.",
+        q_de: "Welcher politische Beschluss beendet Anfang der 1970er-Jahre die finanzielle Unterstützung und besiegelt das Schicksal der Teebranche auf La Réunion?",
+        options_de: [{id: "O", text: "Die Entscheidung des Conseil Général vom 4. Januar 1972", correct: true}, {id: "R", text: "Die Schließung der Fabrik 1970", correct: false}]
       },
       {
         id: 9, token: "gc_b82j3", letter: "N",
@@ -513,7 +554,11 @@
         q_fr: "Quel facteur économique principal a rendu le thé réunionnais trop coûteux ?",
         q_en: "What main economic factor made Reunion tea too expensive?",
         options_fr: [{id: "N", text: "Le coût de cueillette passant de 3.82 Franc à 5.62 Franc", correct: true}, {id: "C", text: "La conversion des coûts de francs en euros", correct: false}],
-        options_en: [{id: "N", text: "The picking cost increasing from 3.82 Franc to 5.62 Franc", correct: true}, {id: "C", text: "The conversion of franc costs into euros", correct: false}]
+        options_en: [{id: "N", text: "The picking cost increasing from 3.82 Franc to 5.62 Franc", correct: true}, {id: "C", text: "The conversion of franc costs into euros", correct: false}],
+        title_de: "Warum der Tee auf La Réunion scheiterte",
+        text_de: "Mehrere Faktoren erklären das Aus: teure Arbeitskräfte (das Pflücken kostete auf La Réunion 3,00 F/kg gegenüber 0,60 F in Kenia), steigende Kosten durch die ständige Erhöhung des Mindestlohns (SMIG), wodurch die Herstellungskosten 1970 auf 5,62 F/kg kletterten, ein kleiner lokaler Markt (die Menschen auf La Réunion trinken lieber Kaffee) und die internationale Spekulation an der Londoner Börse.",
+        q_de: "Welcher wirtschaftliche Hauptfaktor machte den Tee von La Réunion zu teuer?",
+        options_de: [{id: "N", text: "Die Pflückkosten, die von 3,82 Franc auf 5,62 Franc stiegen", correct: true}, {id: "C", text: "Die Umrechnung der Kosten von Franc in Euro", correct: false}]
       },
       {
         id: 10, token: "gc_w14k9", letter: "S",
@@ -524,7 +569,11 @@
         q_fr: "De quel pays vient au départ la variété de théier Assamica, qui aime la pluie et la chaleur ?",
         q_en: "From which country does the Assamica tea variety, which thrives in heat and rain, originally come?",
         options_fr: [{id: "A", text: "Chine", correct: false}, {id: "S", text: "Inde", correct: true}],
-        options_en: [{id: "A", text: "China", correct: false}, {id: "S", text: "India", correct: true}]
+        options_en: [{id: "A", text: "China", correct: false}, {id: "S", text: "India", correct: true}],
+        title_de: "Tee in der Welt",
+        text_de: "Der Teestrauch stammt aus Asien und ist ein immergrüner Baum aus der Familie der Teestrauchgewächse (Gattung Camellia). Es gibt zwei Hauptvarietäten: Camellia sinensis var. sinensis (China) und Camellia sinensis var. assamica (Indien). Auf La Réunion fiel die Wahl auf die indische Varietät (Assamica) – wegen ihrer großen Widerstandskraft, ihrer breiten Blätter, ihrer Ertragskraft und ihres hohen Gehalts an Tanninen.",
+        q_de: "Aus welchem Land stammt ursprünglich die Teesorte Assamica, die Regen und Wärme liebt?",
+        options_de: [{id: "A", text: "China", correct: false}, {id: "S", text: "Indien", correct: true}]
       },
       {
         id: 11, token: "gc_l47m2", letter: "T",
@@ -535,7 +584,11 @@
         q_fr: "En l'absence de taille d'entretien, quelle dimension un théier de souche indienne peut-il développer à l'état sauvage ?",
         q_en: "In the absence of maintenance pruning, how large can a tea tree of Indian origin grow in the wild?",
         options_fr: [{id: "V", text: "10 à 12 mètres", correct: false}, {id: "T", text: "15 à 20 mètres", correct: true}],
-        options_en: [{id: "V", text: "10 to 12 meters", correct: false}, {id: "T", text: "15 to 20 meters", correct: true}]
+        options_en: [{id: "V", text: "10 to 12 meters", correct: false}, {id: "T", text: "15 to 20 meters", correct: true}],
+        title_de: "Tee in freier Natur",
+        text_de: "Lässt man einen Teestrauch frei wachsen, wird er zu einem richtigen Baum! Die chinesische Varietät erreicht 10 bis 12 Meter. Die indische Varietät (Assamica) wird 15 bis 20 Meter hoch (im Labyrinthe En-Champ-Thé sind manche über 10 Meter hoch!). Die kambodschanische Varietät kann sogar bis zu 30 Meter erreichen! Außerdem gibt es zahlreiche Hybriden und Zuchtsorten, die entwickelt wurden, um dem Klima zu trotzen und den Geschmack zu verfeinern.",
+        q_de: "Wie groß kann ein Teestrauch indischer Herkunft ohne Rückschnitt in freier Natur werden?",
+        options_de: [{id: "V", text: "10 bis 12 Meter", correct: false}, {id: "T", text: "15 bis 20 Meter", correct: true}]
       },
       {
         id: 12, token: "gc_n66p5", letter: "E",
@@ -546,7 +599,11 @@
         q_fr: "Combien d'années faut-il attendre pour qu'un jeune théier grandisse assez avant les premières récoltes ?",
         q_en: "How many years must one wait for a young tea bush to grow enough before the first harvests?",
         options_fr: [{id: "D", text: "2 à 3 ans", correct: false}, {id: "E", text: "4 à 5 ans", correct: true}],
-        options_en: [{id: "D", text: "2 to 3 years", correct: false}, {id: "E", text: "4 to 5 years", correct: true}]
+        options_en: [{id: "D", text: "2 to 3 years", correct: false}, {id: "E", text: "4 to 5 years", correct: true}],
+        title_de: "Kultivierter Tee",
+        text_de: "Der Teestrauch liebt warmes, feuchtes Klima – vom Flachland bis auf 3.000 Meter Höhe – und kann über hundert Jahre alt werden. Die erste Ernte liefert er 4 bis 5 Jahre nach der Aussaat. Damit man bequem in Griffhöhe pflücken kann, schneiden die Pflanzer ihn ständig zu einem Strauch (1 m bis 1,20 m) zurück und schaffen so einen „Pflücktisch“. Geerntet werden kann das ganze Jahr über.",
+        q_de: "Wie viele Jahre muss ein junger Teestrauch wachsen, bevor die erste Ernte möglich ist?",
+        options_de: [{id: "D", text: "2 bis 3 Jahre", correct: false}, {id: "E", text: "4 bis 5 Jahre", correct: true}]
       },
       {
         id: 13, token: "gc_h29r1", letter: "R",
@@ -557,7 +614,11 @@
         q_fr: "Quel type de ramassage fait à la main utilise-t-on au domaine pour fabriquer le thé noir ?",
         q_en: "What type of hand-picking is used at the estate to make black tea?",
         options_fr: [{id: "R", text: "La cueillette 'Précoce'", correct: true}, {id: "W", text: "La cueillette 'Impériale'", correct: false}],
-        options_en: [{id: "R", text: "The 'Early Harvest' picking", correct: true}, {id: "W", text: "The 'Imperial Harvest' picking", correct: false}]
+        options_en: [{id: "R", text: "The 'Early Harvest' picking", correct: true}, {id: "W", text: "The 'Imperial Harvest' picking", correct: false}],
+        title_de: "Tee pflücken",
+        text_de: "Die Art der Ernte hängt vom gewünschten Profil ab: Kaiserliche Pflückung (nur die Knospe), Frühe Pflückung / Grand Cru (junge, frühe Triebe – unser schwarzer Tee wird ausschließlich daraus hergestellt!) und Späte Pflückung (hellgrüne Blätter, verwendet für unseren weißen und grünen Tee). Alle Teesorten stammen von genau derselben Pflanze; erst die Verarbeitung bestimmt das Endprodukt!",
+        q_de: "Welche Art der Handpflückung nutzt das Gut, um schwarzen Tee herzustellen?",
+        options_de: [{id: "R", text: "Die „frühe“ Pflückung", correct: true}, {id: "W", text: "Die „kaiserliche“ Pflückung", correct: false}]
       },
       {
         id: 14, token: "gc_c73s8", letter: "R",
@@ -568,7 +629,11 @@
         q_fr: "Aujourd'hui, le Labyrinthe En-Champ-Thé propose plusieurs thés. Mais autrefois, quel était le seul thé fabriqué par les anciens ?",
         q_en: "Today, Labyrinthe En-Champ-Thé offers several teas. But in the past, what was the only tea made by the ancients?",
         options_fr: [{id: "L", text: "Le thé blanc", correct: false}, {id: "R", text: "Le thé noir", correct: true}],
-        options_en: [{id: "L", text: "White tea", correct: false}, {id: "R", text: "Black tea", correct: true}]
+        options_en: [{id: "L", text: "White tea", correct: false}, {id: "R", text: "Black tea", correct: true}],
+        title_de: "Die verschiedenen Teesorten",
+        text_de: "Weißer Tee: einfach getrocknet, damit die Frische des Blattes erhalten bleibt. Grüner Tee: durch schnelles Erhitzen fixiert, um jede Oxidation zu verhindern. Schwarzer Tee: entsteht durch eine vollständige enzymatische Oxidation nach dem Rollen. Die Qualität hängt vom Terroir, von der Pflückung und von der Blattgröße nach dem Zerkleinern ab (ganze Blätter, gebrochene Blätter, Reste/Staub). Früher produzierte La Réunion ausschließlich schwarzen Tee. Seit dem Neustart 2005 durch das Labyrinthe En-Champ-Thé konzentrierte sich die Produktion auf weißen und grünen Tee, bis 2022 der schwarze Tee zurückkehrte.",
+        q_de: "Heute bietet das Labyrinthe En-Champ-Thé mehrere Teesorten an. Doch welcher Tee war früher der einzige, den die Teebauern von damals herstellten?",
+        options_de: [{id: "L", text: "Weißer Tee", correct: false}, {id: "R", text: "Schwarzer Tee", correct: true}]
       },
       {
         id: 15, token: "gc_y38t4", letter: "O",
@@ -579,7 +644,11 @@
         q_fr: "À Grand Coude, quelle superficie a été réhabilitée au Labyrinthe En-Champ-Thé pour relancer l'activité ?",
         q_en: "In Grand Coude, how much land has been rehabilitated at Labyrinthe En-Champ-Thé to restart tea activity?",
         options_fr: [{id: "O", text: "6 hectares", correct: true}, {id: "I", text: "10 hectares", correct: false}],
-        options_en: [{id: "O", text: "6 hectares", correct: true}, {id: "I", text: "10 hectares", correct: false}]
+        options_en: [{id: "O", text: "6 hectares", correct: true}, {id: "I", text: "10 hectares", correct: false}],
+        title_de: "Die Wiedergeburt dank des Labyrinthe En-Champ-Thé",
+        text_de: "Das Labyrinthe En-Champ-Thé wurde von Johny und Emmanuelle Guichard gegründet und am 1. Juli 2005 für die Öffentlichkeit eröffnet. Es ist ein 10 Hektar großer landwirtschaftlicher Familienbetrieb auf 1.100 m Höhe in Grand Coude. Ziel war es, eine seit 1972 verlassene alte Plantage wieder freizulegen, sie in einen Besucherparcours zu verwandeln und die handwerkliche Teeproduktion neu zu beleben. Durch die Wiederherstellung von über 6 Hektar Erntefläche gelang es dem Gut, die allererste Teeproduktion Frankreichs wieder aufleben zu lassen.",
+        q_de: "Wie viel Fläche wurde im Labyrinthe En-Champ-Thé in Grand Coude wiederhergestellt, um den Teeanbau neu zu beleben?",
+        options_de: [{id: "O", text: "6 Hektar", correct: true}, {id: "I", text: "10 Hektar", correct: false}]
       },
       {
         id: 16, token: "gc_e91u6", letter: "I",
@@ -590,7 +659,11 @@
         q_fr: "En quelle année le théier a-t-il été remis sur la liste des plantes aromatiques et médicinales ?",
         q_en: "In what year was the tea tree reinstated on the list of aromatic and medicinal plants?",
         options_fr: [{id: "I", text: "2014", correct: true}, {id: "H", text: "2005", correct: false}],
-        options_en: [{id: "I", text: "2014", correct: true}, {id: "H", text: "2005", correct: false}]
+        options_en: [{id: "I", text: "2014", correct: true}, {id: "H", text: "2005", correct: false}],
+        title_de: "Die Zukunft des Teeanbaus",
+        text_de: "Ein vollständig ökologischer Anbau mitten im Besucherparcours! Die Herausforderung: die Arbeitskraft. Das tägliche Pflücken von Hand ist teuer im Vergleich zu den großen Teeproduzenten der Welt. Das Gut gleicht seine Bilanz durch Vielfalt aus: Tee, Geranien, Hofladen usw. Ein Erfolg: Der Tee ist rehabilitiert! Seit den 70er-Jahren galt der Teestrauch als bloße Brache; dank des Labyrinthe En-Champ-Thé gewinnt er seine Glaubwürdigkeit zurück: 2014 erkennt ihn die Verwaltung endlich als vollwertige Kulturpflanze an! Ein lebendiger lokaler Markt: Der Tee aus Grand Coude wird heute hauptsächlich auf der Insel getrunken, und 2015 wurde der Grundstein für das Maison du Thé gelegt!",
+        q_de: "In welchem Jahr wurde der Teestrauch wieder in die Liste der Aroma- und Heilpflanzen aufgenommen?",
+        options_de: [{id: "I", text: "2014", correct: true}, {id: "H", text: "2005", correct: false}]
       },
       {
         id: 17, token: "gc_j55v0", letter: "R",
@@ -601,11 +674,22 @@
         q_fr: "En quelle année le domaine a-t-il reçu le wok coréen traditionnel qui l'a fait connaître dans le monde entier ?",
         q_en: "In what year did the estate receive the traditional Korean wok that brought it worldwide recognition?",
         options_fr: [{id: "E", text: "2024", correct: false}, {id: "R", text: "2026", correct: true}],
-        options_en: [{id: "E", text: "2024", correct: false}, {id: "R", text: "2026", correct: true}]
+        options_en: [{id: "E", text: "2024", correct: false}, {id: "R", text: "2026", correct: true}],
+        title_de: "Auszeichnungen und Anerkennung",
+        text_de: "Die Arbeit des Guts wird international von der AVPA (Agence pour la Valorisation des Produits Agricoles) ausgezeichnet: Prix Paris Gourmet 2021 für den Thé Blanc; Goldmedaille 2022 und 2024 für den Thé Impérial, Silbermedaille für den Thé Noir des Remparts sowie Prix Paris Gourmet für den Tea Z'anana, den Thé Vert Grand Cru und den Thé Blanc Géranium Rosat (weißer Tee mit Rosengeranie); 2025 überreichte die UNESCO Community Association Johny Guichard eine Anerkennungsurkunde für die Bewahrung des lebendigen Kulturerbes. 2026, beim Empfang des Tea Symposium, würdigt die Region Hadong (Südkorea, UNESCO) das Gut mit dem Geschenk eines traditionellen Woks.",
+        q_de: "In welchem Jahr erhielt das Gut den traditionellen koreanischen Wok, der es weltweit bekannt machte?",
+        options_de: [{id: "E", text: "2024", correct: false}, {id: "R", text: "2026", correct: true}]
       }
     ];
 
+    const LANGS = ['fr', 'en', 'de'];
     let currentLang = 'fr';
+    // Champ d'une pancarte dans la langue choisie (repli sur l'anglais puis le français)
+    function f(step, champ) {
+      return step[champ + '_' + currentLang] || step[champ + '_en'] || step[champ + '_fr'];
+    }
+    // Texte d'interface : tr({fr: "...", en: "...", de: "..."})
+    function tr(o) { return o[currentLang] || o.en || o.fr; }
     let gameState = {
       unlockedSteps: [],
       answered: {},
@@ -622,9 +706,10 @@
       checkUrlParams();
     });
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      document.getElementById('lang-btn').innerText = currentLang === 'fr' ? 'EN 🇬🇧' : 'FR 🇫🇷';
+    function setLanguage(lang) {
+      if (!LANGS.includes(lang)) return;
+      currentLang = lang;
+      document.getElementById('lang-btn').value = currentLang;
       updateUITexts();
       
       const activeStepId = document.getElementById('screen-step').dataset.stepId;
@@ -634,30 +719,50 @@
     }
 
     function updateUITexts() {
-      const isFr = currentLang === 'fr';
-      document.getElementById('hub-badge').innerText = isFr ? "Aventure au Labyrinthe" : "Maze Adventure";
-      document.getElementById('hub-title').innerText = isFr ? "Bienvenue au Labyrinthe !" : "Welcome to the Labyrinth!";
-      document.getElementById('hub-desc').innerText = isFr 
-        ? "Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Scannez le QR code de chaque borne pour répondre aux questions."
-        : "Explore the pathways and hunt down all 17 stations (in any order). Scan each marker's QR code to answer questions.";
-      document.getElementById('btn-open-scan').innerText = isFr ? "📷 Scanner une pancarte" : "📷 Scan a Station";
-      document.getElementById('hub-list-title').innerText = isFr ? "Vos 17 Questions" : "Your 17 Questions";
-      document.getElementById('btn-finish-quiz').innerText = isFr ? "✨ Accéder aux mots magiques" : "✨ Go to Secret Words";
-      
-      document.getElementById('btn-hub-back').innerText = isFr ? "↩ Revenir au parcours" : "↩ Back to quest trail";
-      document.getElementById('btn-save-step').innerText = isFr ? "Valider et continuer" : "Save & Continue";
-      
-      document.getElementById('grid-title').innerText = isFr ? "Décodez l'énigme finale" : "Decode the Final Mystery";
-      document.getElementById('grid-desc').innerText = isFr 
-        ? "« Au fil de vos pas entre les théiers et les alambics de Grand-Coude, chaque bonne réponse a gravé une lettre de notre secret. Observez bien votre récolte : déduisez les lettres manquantes au clavier pour révéler les deux piliers qui font battre le cœur de notre domaine ! »" 
-        : "« Walking through the tea bushes and geranium stills of Grand-Coude, each correct answer has engraved a secret letter. Deduce the missing letters on your keyboard to reveal the two pillars of our heritage! »";
-      document.getElementById('btn-validate').innerText = isFr ? "Valider les mots magiques" : "Check Secret Words";
-      document.getElementById('btn-return-edit').innerText = isFr ? "↩ Revenir aux questions et modifier mes réponses" : "↩ Edit my previous answers";
-      document.getElementById('btn-give-up').innerText = isFr ? "Terminer le jeu et voir les réponses" : "Finish game and reveal answers";
-      
-      document.getElementById('nav-hub-label').innerText = isFr ? "Parcours" : "Quest Trail";
-      document.getElementById('nav-scan-label').innerText = isFr ? "Scanner" : "Scanner";
-      document.getElementById('nav-grid-label').innerText = isFr ? "Mots Magiques" : "Secret Words";
+      const UI = {
+        'hub-badge': {fr: "Aventure au Labyrinthe", en: "Maze Adventure", de: "Abenteuer im Labyrinth"},
+        'hub-title': {fr: "Bienvenue au Labyrinthe !", en: "Welcome to the Labyrinth!", de: "Willkommen im Labyrinth!"},
+        'hub-desc': {
+          fr: "Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Scannez le QR code de chaque borne pour répondre aux questions.",
+          en: "Explore the pathways and hunt down all 17 stations (in any order). Scan each marker's QR code to answer questions.",
+          de: "Erkunden Sie die Wege und finden Sie alle 17 Schilder (in beliebiger Reihenfolge). Scannen Sie den QR-Code jedes Schildes, um die Fragen zu beantworten."
+        },
+        'btn-open-scan': {fr: "📷 Scanner une pancarte", en: "📷 Scan a Station", de: "📷 Schild scannen"},
+        'hub-list-title': {fr: "Vos 17 Questions", en: "Your 17 Questions", de: "Ihre 17 Fragen"},
+        'btn-finish-quiz': {fr: "✨ Accéder aux mots magiques", en: "✨ Go to Secret Words", de: "✨ Zu den Zauberwörtern"},
+        'btn-hub-back': {fr: "↩ Revenir au parcours", en: "↩ Back to quest trail", de: "↩ Zurück zum Rundgang"},
+        'btn-save-step': {fr: "Valider et continuer", en: "Save & Continue", de: "Speichern und weiter"},
+        'step-note': {fr: "✓ Choix enregistré (modifiable à tout moment).", en: "✓ Choice saved (you can change it at any time).", de: "✓ Auswahl gespeichert (jederzeit änderbar)."},
+        'grid-badge': {fr: "Mots Magiques", en: "Secret Words", de: "Zauberwörter"},
+        'grid-title': {fr: "Décodez l'énigme finale", en: "Decode the Final Mystery", de: "Lösen Sie das letzte Rätsel"},
+        'grid-desc': {
+          fr: "« Au fil de vos pas entre les théiers et les alambics de Grand-Coude, chaque bonne réponse a gravé une lettre de notre secret. Observez bien votre récolte : déduisez les lettres manquantes au clavier pour révéler les deux piliers qui font battre le cœur de notre domaine ! »",
+          en: "« Walking through the tea bushes and geranium stills of Grand-Coude, each correct answer has engraved a secret letter. Deduce the missing letters on your keyboard to reveal the two pillars of our heritage! »",
+          de: "„Bei jedem Schritt zwischen den Teesträuchern und Destillierkolben von Grand-Coude hat jede richtige Antwort einen Buchstaben unseres Geheimnisses eingraviert. Betrachten Sie Ihre Ernte genau: Ergänzen Sie die fehlenden Buchstaben über die Tastatur, um die zwei Säulen zu enthüllen, die das Herz unseres Guts schlagen lassen!“ (Tipp: Die beiden Wörter sind auf Französisch.)"
+        },
+        'btn-validate': {fr: "Valider les mots magiques", en: "Check Secret Words", de: "Zauberwörter prüfen"},
+        'btn-return-edit': {fr: "↩ Revenir aux questions et modifier mes réponses", en: "↩ Edit my previous answers", de: "↩ Zurück zu den Fragen und Antworten ändern"},
+        'btn-give-up': {fr: "Terminer le jeu et voir les réponses", en: "Finish game and reveal answers", de: "Spiel beenden und Lösungen ansehen"},
+        'review-badge': {fr: "Challenge Réussi", en: "Challenge Complete", de: "Challenge geschafft"},
+        'review-title': {fr: "Félicitations ! 🎉", en: "Congratulations! 🎉", de: "Herzlichen Glückwunsch! 🎉"},
+        'review-desc': {
+          fr: "Grâce à votre perspicacité, l'histoire et le savoir-faire de notre Domaine à Grand-Coude n'ont plus de secret pour vous. Une dégustation de nos thés artisanaux est bien méritée !",
+          en: "Thanks to your sharp eye, the history and know-how of our estate in Grand-Coude hold no more secrets for you. You've well and truly earned a tasting of our artisanal teas!",
+          de: "Dank Ihres Scharfsinns haben die Geschichte und das Können unseres Guts in Grand-Coude keine Geheimnisse mehr vor Ihnen. Eine Verkostung unserer handwerklich hergestellten Tees haben Sie sich redlich verdient!"
+        },
+        'btn-show-all': {fr: "Consulter toutes les explications & réponses", en: "See all explanations & answers", de: "Alle Erklärungen und Lösungen ansehen"},
+        'nav-hub-label': {fr: "Parcours", en: "Quest Trail", de: "Rundgang"},
+        'nav-scan-label': {fr: "Scanner", en: "Scanner", de: "Scannen"},
+        'nav-grid-label': {fr: "Mots Magiques", en: "Secret Words", de: "Zauberwörter"}
+      };
+      document.documentElement.lang = currentLang;
+      Object.keys(UI).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = tr(UI[id]);
+      });
+      const sel = document.getElementById('lang-btn');
+      sel.value = currentLang;
+      sel.setAttribute('aria-label', tr({fr: "Langue", en: "Language", de: "Sprache"}));
     }
 
     function showScreen(screenId) {
@@ -701,7 +806,7 @@
           );
         } catch(fallbackErr) {
           closeScannerModal();
-          alert(currentLang === 'fr' ? "Accès à la caméra refusé. Vérifiez vos réglages de navigateur (HTTPS requis)." : "Camera access denied. Please check permissions.");
+          alert(tr({fr: "Accès à la caméra refusé. Vérifiez vos réglages de navigateur (HTTPS requis).", en: "Camera access denied. Please check permissions.", de: "Kamerazugriff verweigert. Bitte prüfen Sie die Berechtigungen Ihres Browsers."}));
         }
       }
     }
@@ -718,10 +823,10 @@
         const url = new URL(text);
         const token = url.searchParams.get('token');
         const lang = url.searchParams.get('lang');
-        if (lang) {
+        if (LANGS.includes(lang)) {
           currentLang = lang;
-          document.getElementById('lang-btn').innerText = currentLang === 'fr' ? 'EN 🇬🇧' : 'FR 🇫🇷';
           updateUITexts();
+          renderHub();
         }
         if (token) {
           const step = GAME_DATA.find(s => s.token === token);
@@ -736,17 +841,17 @@
           }
         }
       } catch (e) {}
-      alert(currentLang === 'fr' ? "QR code non reconnu." : "Unrecognized QR code.");
+      alert(tr({fr: "QR code non reconnu.", en: "Unrecognized QR code.", de: "QR-Code nicht erkannt."}));
     }
 
     function checkUrlParams() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get('token');
       const lang = params.get('lang');
-      if (lang) {
+      if (LANGS.includes(lang)) {
         currentLang = lang;
-        document.getElementById('lang-btn').innerText = currentLang === 'fr' ? 'EN 🇬🇧' : 'FR 🇫🇷';
         updateUITexts();
+        renderHub();
       }
       if (token) {
         const step = GAME_DATA.find(s => s.token === token);
@@ -761,12 +866,12 @@
       }
     }
 
+    const MOT_PANCARTE = {fr: 'Pancarte', en: 'Station', de: 'Schild'};
+
     /* RENDU DU HUB */
     function renderHub() {
       const list = document.getElementById('questions-hub-list');
       list.innerHTML = '';
-      const isFr = currentLang === 'fr';
-
       let answeredCount = 0;
 
       GAME_DATA.forEach(step => {
@@ -779,19 +884,19 @@
         
         let statusBadge = "";
         if (!isUnlocked) {
-          statusBadge = `<span style="color:#94a3b8; font-size:0.75rem; font-weight:700;">🔒 ${isFr ? 'À scanner' : 'Scan needed'}</span>`;
+          statusBadge = `<span style="color:#94a3b8; font-size:0.75rem; font-weight:700;">🔒 ${tr({fr: 'À scanner', en: 'Scan needed', de: 'Scannen'})}</span>`;
         } else if (answer) {
-          statusBadge = `<span style="color:var(--primary); font-weight:700; font-size:0.8rem;">✓ ${isFr ? 'Répondu' : 'Answered'}</span>`;
+          statusBadge = `<span style="color:var(--primary); font-weight:700; font-size:0.8rem;">✓ ${tr({fr: 'Répondu', en: 'Answered', de: 'Beantwortet'})}</span>`;
         } else {
-          statusBadge = `<span style="color:var(--accent); font-weight:700; font-size:0.8rem;">⚡ ${isFr ? 'À remplir' : 'Open'}</span>`;
+          statusBadge = `<span style="color:var(--accent); font-weight:700; font-size:0.8rem;">⚡ ${tr({fr: 'À remplir', en: 'Open', de: 'Offen'})}</span>`;
         }
 
         item.innerHTML = `
           <div style="display:flex; align-items:center;">
             <div class="target-badge">${step.id}</div>
             <div>
-              <strong style="font-size:0.88rem; color:var(--primary-dark);">${isFr ? 'Pancarte' : 'Station'} ${step.id}</strong>
-              <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">${isFr ? step.title_fr : step.title_en}</p>
+              <strong style="font-size:0.88rem; color:var(--primary-dark);">${tr(MOT_PANCARTE)} ${step.id}</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">${f(step, 'title')}</p>
             </div>
           </div>
           <div>${statusBadge}</div>
@@ -817,23 +922,23 @@
       const screen = document.getElementById('screen-step');
       screen.dataset.stepId = stepId;
 
-      document.getElementById('step-badge').innerText = `${isFr ? 'Pancarte' : 'Station'} ${step.id} / 17`;
-      document.getElementById('step-title').innerText = isFr ? step.title_fr : step.title_en;
+      document.getElementById('step-badge').innerText = `${tr(MOT_PANCARTE)} ${step.id} / 17`;
+      document.getElementById('step-title').innerText = f(step, 'title');
       
       const textBox = document.getElementById('step-text');
       if (!isFr || gameState.unlockedAll) {
-        textBox.innerText = isFr ? step.text_fr : step.text_en;
+        textBox.innerText = f(step, 'text');
         textBox.style.display = 'block';
       } else {
         textBox.style.display = 'none';
       }
 
-      document.getElementById('step-question').innerText = isFr ? step.q_fr : step.q_en;
+      document.getElementById('step-question').innerText = f(step, 'q');
       
       const optionsBox = document.getElementById('step-options');
       optionsBox.innerHTML = '';
 
-      const options = isFr ? step.options_fr : step.options_en;
+      const options = f(step, 'options');
       const currentAnswer = gameState.answered[step.id];
 
       options.forEach(opt => {
@@ -959,14 +1064,12 @@
       if (w1.toUpperCase() === "TRADITIONS" && w2.toUpperCase() === "TERROIR") {
         finishGameSuccess();
       } else {
-        alert(currentLang === 'fr' ? "Les mots ne sont pas tout à fait corrects, vérifiez vos cases et continuez à chercher !" : "Not quite right, check your letters and keep searching!");
+        alert(tr({fr: "Les mots ne sont pas tout à fait corrects, vérifiez vos cases et continuez à chercher !", en: "Not quite right, check your letters and keep searching!", de: "Noch nicht ganz richtig. Prüfen Sie Ihre Buchstaben und suchen Sie weiter!"}));
       }
     }
 
     function forceFinishGame() {
-      const confirmMsg = currentLang === 'fr' 
-        ? "Voulez-vous terminer le jeu et voir toutes les explications et réponses ?" 
-        : "Do you want to finish the game and view all answers?";
+      const confirmMsg = tr({fr: "Voulez-vous terminer le jeu et voir toutes les explications et réponses ?", en: "Do you want to finish the game and view all answers?", de: "Möchten Sie das Spiel beenden und alle Erklärungen und Lösungen ansehen?"});
       if (confirm(confirmMsg)) {
         finishGameSuccess();
       }
@@ -981,17 +1084,15 @@
     function renderAllQuestionsReview() {
       const list = document.getElementById('review-questions-list');
       list.innerHTML = '';
-      const isFr = currentLang === 'fr';
-
       GAME_DATA.forEach(step => {
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
-          <span class="badge">${isFr ? 'Pancarte' : 'Station'} ${step.id} • Lettre : ${step.letter}</span>
-          <h2>${isFr ? step.title_fr : step.title_en}</h2>
-          <p style="font-size:0.88rem; color:#475569; margin-bottom:8px; line-height:1.5;">${isFr ? step.text_fr : step.text_en}</p>
-          <p><strong>Q :</strong> ${isFr ? step.q_fr : step.q_en}</p>
-          <p style="color:var(--success); font-weight:700;">✓ ${isFr ? step.options_fr.find(o=>o.correct).text : step.options_en.find(o=>o.correct).text}</p>
+          <span class="badge">${tr(MOT_PANCARTE)} ${step.id} • ${tr({fr: 'Lettre :', en: 'Letter:', de: 'Buchstabe:'})} ${step.letter}</span>
+          <h2>${f(step, 'title')}</h2>
+          <p style="font-size:0.88rem; color:#475569; margin-bottom:8px; line-height:1.5;">${f(step, 'text')}</p>
+          <p><strong>${tr({fr: 'Q :', en: 'Q:', de: 'F:'})}</strong> ${f(step, 'q')}</p>
+          <p style="color:var(--success); font-weight:700;">✓ ${f(step, 'options').find(o => o.correct).text}</p>
         `;
         list.appendChild(card);
       });
@@ -1031,13 +1132,13 @@
         if (z) z.href = '/zarlor-vivant/?lang=' + currentLang;
         if (h) {
           h.href = '/home/?lang=' + currentLang;
-          h.setAttribute('aria-label', currentLang === 'fr' ? 'Tous les jeux' : 'All games');
+          h.setAttribute('aria-label', tr({fr: 'Tous les jeux', en: 'All games', de: 'Alle Spiele'}));
         }
       }
 
-      // Bouton FR/EN : comportement d'origine, puis mémorisation de la langue
-      var toggleOrigine = toggleLanguage;
-      toggleLanguage = function () { toggleOrigine(); majLiensZarlor(); };
+      // Menu FR/EN/DE : comportement d'origine, puis mémorisation de la langue
+      var setOrigine = setLanguage;
+      setLanguage = function (l) { setOrigine(l); majLiensZarlor(); };
 
       // Scanner : un QR du Zarlor (ou de la page d'accueil) ouvre cette page dans la langue du joueur.
       // Les QR du Challenge sont traités exactement comme avant.
@@ -1062,7 +1163,8 @@
         if (!langueAdresse) {
           var memo = null;
           try { memo = localStorage.getItem(CLE_LANGUE); } catch (e) {}
-          if ((memo === 'en' || memo === 'fr') && memo !== currentLang) toggleOrigine();
+          if (LANGS.includes(memo) && memo !== currentLang) setOrigine(memo);
+          else updateUITexts();
         }
         majLiensZarlor();
       });
