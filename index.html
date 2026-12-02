@@ -323,7 +323,7 @@
       <div class="card card-pattern">
         <span class="badge" id="hub-badge">Aventure au Labyrinthe</span>
         <h2 id="hub-title">Bienvenue au Labyrinthe !</h2>
-        <p id="hub-desc">Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Scannez le QR code de chaque borne pour répondre aux questions.</p>
+        <p id="hub-desc">Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Devant une pancarte, touchez son numéro dans la liste ci-dessous, ou scannez son QR code.</p>
         
         <button class="btn btn-primary" onclick="openScannerModal()" id="btn-open-scan" style="margin-top: 6px;">
           📷 Scanner une pancarte
@@ -690,6 +690,12 @@
     }
     // Texte d'interface : tr({fr: "...", en: "...", de: "..."})
     function tr(o) { return o[currentLang] || o.en || o.fr; }
+    /* ===================== SCAN DES PANCARTES =====================
+       false : toutes les pancartes sont ouvertes dans la liste, le scan reste possible
+               (il ouvre directement la bonne question) mais n'est plus obligatoire.
+       true  : il faut scanner le QR code d'une pancarte pour ouvrir sa question. */
+    const SCAN_OBLIGATOIRE = false;
+
     let gameState = {
       unlockedSteps: [],
       answered: {},
@@ -723,9 +729,15 @@
         'hub-badge': {fr: "Aventure au Labyrinthe", en: "Maze Adventure", de: "Abenteuer im Labyrinth"},
         'hub-title': {fr: "Bienvenue au Labyrinthe !", en: "Welcome to the Labyrinth!", de: "Willkommen im Labyrinth!"},
         'hub-desc': {
-          fr: "Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Scannez le QR code de chaque borne pour répondre aux questions.",
-          en: "Explore the pathways and hunt down all 17 stations (in any order). Scan each marker's QR code to answer questions.",
-          de: "Erkunden Sie die Wege und finden Sie alle 17 Schilder (in beliebiger Reihenfolge). Scannen Sie den QR-Code jedes Schildes, um die Fragen zu beantworten."
+          fr: SCAN_OBLIGATOIRE
+            ? "Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Scannez le QR code de chaque borne pour répondre aux questions."
+            : "Parcourez les allées et retrouvez les 17 pancartes (dans l'ordre de votre choix). Devant une pancarte, touchez son numéro dans la liste ci-dessous, ou scannez son QR code.",
+          en: SCAN_OBLIGATOIRE
+            ? "Explore the pathways and hunt down all 17 stations (in any order). Scan each marker's QR code to answer questions."
+            : "Explore the pathways and hunt down all 17 stations (in any order). At each station, tap its number in the list below, or scan its QR code.",
+          de: SCAN_OBLIGATOIRE
+            ? "Erkunden Sie die Wege und finden Sie alle 17 Schilder (in beliebiger Reihenfolge). Scannen Sie den QR-Code jedes Schildes, um die Fragen zu beantworten."
+            : "Erkunden Sie die Wege und finden Sie alle 17 Schilder (in beliebiger Reihenfolge). Tippen Sie vor einem Schild auf seine Nummer in der Liste unten oder scannen Sie seinen QR-Code."
         },
         'btn-open-scan': {fr: "📷 Scanner une pancarte", en: "📷 Scan a Station", de: "📷 Schild scannen"},
         'hub-list-title': {fr: "Vos 17 Questions", en: "Your 17 Questions", de: "Ihre 17 Fragen"},
@@ -875,7 +887,7 @@
       let answeredCount = 0;
 
       GAME_DATA.forEach(step => {
-        const isUnlocked = gameState.unlockedSteps.includes(step.id) || gameState.unlockedAll;
+        const isUnlocked = !SCAN_OBLIGATOIRE || gameState.unlockedSteps.includes(step.id) || gameState.unlockedAll;
         const answer = gameState.answered[step.id];
         if (answer) answeredCount++;
 
